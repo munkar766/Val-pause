@@ -1,0 +1,11 @@
+# Runtime files created by val-pause (your personal data, changes constantly)
+state.json
+state.json.tmp
+val-pause.log
+val-pause.log.old
+playtime-history.csv
+playtime-history.csv.tmp
+playtime-history.csv.bad
+
+# Claude Code local setting
+.claude/
