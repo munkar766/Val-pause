@@ -2,6 +2,27 @@
 
 val-pause limits how long you play Valorant each day. It runs in the background on Windows, counts the time the game is open, and shows an alert when you reach your daily limit. It never closes a game you are playing. After you quit, it starts a lock (24 hours by default), and if you open Valorant during the lock, it closes the game within about 5 seconds.
 
+## Evidence
+
+**Note:** I changed my preferred daily limit from 2 hours to 1 hour after day 1. That is why the data begins to aggregate around 60 minutes.
+
+This is my own playtime from December 9 to December 16, 2026, analysed in [`val-analysis.ipynb`](val-analysis.ipynb).
+
+![Line chart of minutes of Valorant played per day, December 9 to 16, 2026](newplot.png)
+
+| Statistic | Value |
+|---|---|
+| Days | 8 |
+| Mean | 77.4 minutes |
+| Standard deviation | 39.4 minutes |
+| Minimum | 0 minutes |
+| 25th percentile | 63.3 minutes |
+| Median | 80.2 minutes |
+| 75th percentile | 94.9 minutes |
+| Maximum | 125.7 minutes |
+
+December 10 had no recorded playtime, so I added it to the data as 0 minutes. It is included in the statistics above. A day can go over the limit because val-pause never closes a game in progress.
+
 ## Requirements
 
 - Windows 10 or 11
