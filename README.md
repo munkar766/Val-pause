@@ -27,7 +27,7 @@ Only one copy of the script runs at a time. A second copy exits immediately.
 The scripts must be in `C:\ProgramData\val-pause`. The installer does not copy files. It registers a scheduled task that runs the script from that folder.
 
 ```powershell
-git clone https://github.com/munkar766/val-pauser.git C:\ProgramData\val-pause
+git clone https://github.com/munkar766/val-pause.git C:\ProgramData\val-pause
 cd C:\ProgramData\val-pause
 .\Install.ps1
 ```
