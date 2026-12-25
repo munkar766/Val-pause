@@ -6,22 +6,24 @@ val-pause limits how long you play Valorant each day. It runs in the background 
 
 **Note:** I changed my preferred daily limit from 2 hours to 1 hour after day 1. That is why the data begins to aggregate around 60 minutes.
 
-This is my own playtime from December 9 to December 16, 2026, analysed in [`val-analysis.ipynb`](val-analysis.ipynb).
+This is my own playtime from December 9 to December 24, 2026, analysed in [`val-analysis.ipynb`](val-analysis.ipynb).
 
-![Line chart of minutes of Valorant played per day, December 9 to 16, 2026](newplot.png)
+![Scatter plot with a trend line of minutes of Valorant played per day, December 9 to 24, 2026](newplot.png)
+
+The horizontal axis counts days from December 9 (day 0). The trend line is nearly flat, so my daily playtime neither rose nor fell noticeably over this period.
 
 | Statistic | Value |
 |---|---|
-| Days | 8 |
-| Mean | 77.4 minutes |
-| Standard deviation | 39.4 minutes |
+| Days | 16 |
+| Mean | 78.7 minutes |
+| Standard deviation | 48.5 minutes |
 | Minimum | 0 minutes |
 | 25th percentile | 63.3 minutes |
-| Median | 80.2 minutes |
-| 75th percentile | 94.9 minutes |
-| Maximum | 125.7 minutes |
+| Median | 85.2 minutes |
+| 75th percentile | 103.6 minutes |
+| Maximum | 173.6 minutes |
 
-December 10 had no recorded playtime, so I added it to the data as 0 minutes. It is included in the statistics above. A day can go over the limit because val-pause never closes a game in progress.
+December 10, 17 and 23 had no recorded playtime, so I added them to the data as 0 minutes. They are included in the statistics above. A day can go over the limit because val-pause never closes a game in progress.
 
 ## Requirements
 
