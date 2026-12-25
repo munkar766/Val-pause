@@ -23,8 +23,6 @@ The horizontal axis counts days from December 9 (day 0). The trend line holds st
 | 75th percentile | 103.6 minutes |
 | Maximum | 173.6 minutes |
 
-December 10, 17 and 23 had no recorded playtime, so I added them to the data as 0 minutes. They are included in the statistics above. A day can go over the limit because val-pause never closes a game in progress.
-
 ## Requirements
 
 - Windows 10 or 11
