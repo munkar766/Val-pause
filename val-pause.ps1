@@ -101,6 +101,25 @@ function Read-History {
     return $h
 }
 
+# Adds a 0 row for every finished day with no playtime, from the first recorded
+# day up to yesterday. Returns $true if it added anything.
+function Add-MissingDays($History, [datetime]$Today) {
+    if ($History.Count -eq 0) { return $false }
+    $inv   = [Globalization.CultureInfo]::InvariantCulture
+    $first = $History.Keys | Sort-Object | Select-Object -First 1
+    $day   = [datetime]::ParseExact($first, 'yyyy-MM-dd', $inv)
+    $added = $false
+    while ($day -lt $Today.Date) {
+        $key = $day.ToString('yyyy-MM-dd')
+        if (-not $History.ContainsKey($key)) {
+            $History[$key] = 0
+            $added = $true
+        }
+        $day = $day.AddDays(1)
+    }
+    return $added
+}
+
 # Same safe write as Save-State: temp file first, then swap it in.
 function Save-History($History) {
     $inv   = [Globalization.CultureInfo]::InvariantCulture
@@ -149,6 +168,7 @@ $lastSaved    = ''
 $history      = Read-History
 $historyDirty = $false     # true when there is unsaved playtime
 $lastHistMin  = $null      # last whole minute written to the CSV
+$filledDay    = ''         # last date on which missing days were filled in
 $lastTick     = Get-Date
 $graceStart   = $null
 $lastWarn     = [datetime]::MinValue
@@ -244,6 +264,12 @@ try {
             # 6. Save only when something changed (avoids a disk write every 5 s when idle).
             $json = $state | ConvertTo-Json
             if ($json -ne $lastSaved) { $lastSaved = Save-State $state }
+
+            # Once per date (and at startup): record 0 for days without play.
+            if ($filledDay -ne $today) {
+                if (Add-MissingDays $history $now) { $historyDirty = $true }
+                $filledDay = $today
+            }
 
             # 7. Save history once per new whole minute, and when the game stops.
             if ($historyDirty) {
